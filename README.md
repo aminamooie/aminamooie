@@ -4,9 +4,17 @@ I’m a computational scientist building AI agents for engineering and science. 
 
 PhD, The Ohio State University · Postdoctoral research, MIT · [Papers](https://scholar.google.com/citations?user=J4I6wzEAAAAJ) · [U.S. patent on pore-network extraction](https://patentsgazette.uspto.gov/week26/OG/html/1547-5/US12670657-20260630.html)
 
-## When a simulation looks right
+## Independent research and software
 
-A reservoir model can balance perfectly overall even when a well draws fluid from the wrong cell. A heat-transfer calculation can produce a smooth curve because the test ended too soon. My engineering evaluations ask whether an agent can find the error, choose a repair and show that the new result holds up against an independent solution.
+[**Engineering Agent Evals**](https://github.com/aminamooie/engineering-agent-evals) grew out of a problem I found in my own test. An AI agent got the heating time right even though its simulated temperature jumped up and down. I built a framework to replay the calculations an agent relies on and check them against the physics.
+
+In a fluid flow study, every decision the agent reported was right. Ten of the 70 lacked adequate evidence. In a separate experiment on 23 systems, four workflows gave the agent 92 chances to fix faulty calculations that pointed to the right answer. It succeeded 90 times. Scoring only the answer would miss both.
+
+I tested the tradeoff between accuracy and efficiency. With Opus, specialist tools usually finished sooner and cost less. Python produced smaller numerical errors in all 32 matched repairs with advice. Even two accurate estimates can fall on the wrong side of an operating limit. In [four follow-ups with Haiku](https://github.com/aminamooie/engineering-agent-evals/tree/main/advice), I tested how advice and the space available to write a program affected the result. With a generous reply limit, advice coincided with ten more complete Python investigations and one fewer correct verdict. The benefit of advice remains uncertain.
+
+A gap in my own test led to a harder question. [When should the agent withhold a decision?](https://github.com/aminamooie/engineering-agent-evals/blob/main/decision/PROTOCOL.md) Haiku could do it when I supplied an error bound. Can it recognize that need on its own?
+
+[**One-page guide**](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Guide.pdf) · [Independent technical report](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Report.pdf) · [Scripted circuit example](https://github.com/aminamooie/engineering-agent-evals/blob/main/docs/architecture.md#run-a-circuit-investigation)
 
 [**tough-preflight**](https://github.com/aminamooie/tough-preflight) checks inputs before a simulation starts. [Try two swapped records](https://github.com/aminamooie/tough-preflight#quick-start). Both temperatures are valid, but they’re in the wrong grid order. The Python CLI flags the first mismatch on line 24.
 
