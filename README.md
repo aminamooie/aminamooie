@@ -6,17 +6,38 @@ PhD, The Ohio State University · Postdoctoral research, MIT · [Papers](https:/
 
 ## Independent research and software
 
-[**Engineering Agent Evals**](https://github.com/aminamooie/engineering-agent-evals) tests whether an AI agent can tell when a simulation is wrong, repair it and back up its answer. The idea came from one of my own tests. An agent reported the right heating time, although the temperature in its simulation jumped up and down in a way no real slab could. Since then I check the calculation behind an answer as well as the answer.
+How do you know that an AI agent’s work can be trusted? Most of these projects grew out of that question. All of them are open, and you can try each one on your own computer without an API key.
 
-In one study of fluid flow, all 70 answers that the agent gave were right, but ten of them rested on calculations that did not support them. In another study, 23 faulty calculations happened to point to the right answer. The agent worked on each of them four times and repaired the calculation in 90 of the 92 sessions. A test that looks only at the answer would miss both results.
+### [Engineering Agent Evals](https://github.com/aminamooie/engineering-agent-evals)
 
-An agent could write its own Python program or use ready-made tools. For Claude Opus, the tools were faster in 69 of 79 comparisons and cost 23% less, while Python was more precise in all 32 repairs that I compared. The smaller Claude Haiku often reached the limit on the length of a reply before its program was finished. When I allowed longer replies, it completed 58 of 80 sessions instead of 36. I also gave both models lists of suggested repairs, and whether those help is still open.
+**Can AI agents be trusted with engineering simulations?** This benchmark gives an agent a finished simulation of heat or fluid flow that may contain a fault. The agent decides whether a design limit is met, repairs the calculation if needed and backs its decision with a number. Software then reruns the work and compares it with an independent solution.
 
-I also looked for the weak points of my own tests. On 103 of 120 problems, Haiku gave the right answer in all four of its sessions, but on [41 of them](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Paper.pdf#page=10) at least one of the four was not supported by its calculation. In another study, Haiku had to say when a result was too close to a limit to call. It made no mistake in 192 sessions, but the questions turned out to be too easy. Scripts that use [anywhere from 67% to 109%](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Paper.pdf#page=11) of the error margin I gave it pass the same test, so a perfect score didn’t show that Haiku used mine. I asked again with limits much closer to the margin. Haiku made no mistake in another 192 sessions, and this time only the whole percentages from 91 to 104 still pass.
+The main lesson is that a right answer is not proof of sound work. Some correct answers rested on faulty calculations, and some of the best repairs never showed in the answer at all.
 
-[**One-page guide**](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Guide.pdf) · [Paper](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Paper.pdf) · [Technical report](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Report.pdf) · [Circuit example](https://github.com/aminamooie/engineering-agent-evals/blob/main/docs/architecture.md#run-the-circuit-example)
+<picture>
+  <source media="(max-width: 560px)" srcset="images/engineering-agent-evals-small.svg">
+  <img src="images/engineering-agent-evals.svg" width="720" alt="The agent cited a pressure drop of 16.14 bar, below a limit of 17.08 bar. The independent solution was 17.63 bar, above the limit.">
+</picture>
 
-[**tough-preflight**](https://github.com/aminamooie/tough-preflight) checks inputs before a simulation starts. [Try two swapped records](https://github.com/aminamooie/tough-preflight#quick-start). Both temperatures are valid, but they’re in the wrong grid order. The Python CLI flags the first mismatch on line 24.
+In this example, the agent said that the pressure drop exceeds the limit. It was right, but the calculation it cited says the opposite.
+
+[**Paper, to be submitted**](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Paper.pdf) · [Full report](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Report.pdf) · [One-page guide](https://github.com/aminamooie/engineering-agent-evals/blob/main/report/independent/Guide.pdf) · [Test your own problem](https://github.com/aminamooie/engineering-agent-evals#use-it-on-your-own-problem)
+
+### [replaybench](https://github.com/aminamooie/replaybench)
+
+**Is the new version of your AI agent ready to ship?** This TypeScript library puts the old and the new version through the same repeatable scenarios. It checks what each one did rather than what it says, caps the cost and applies the release rules that you set in advance. It grew out of my tests for Serendai, and any team can use it.
+
+### [discepta-evals](https://github.com/aminamooie/discepta-evals)
+
+**When is an AI product worth more than a plain chat with the same model?** I put that question to my own product, and the answers changed its design. The repository shares the data and the lessons. For example, a better review doesn’t always lead to a better document, and a safety check can block good repairs too.
+
+### [discepta-verifier](https://github.com/aminamooie/discepta-verifier)
+
+**Can you check an AI review without asking the company that made it?** Discepta signs a certificate for each analysis. This tool lets anyone confirm offline that the signed parts haven’t been altered, and it shows what the signature doesn’t cover.
+
+### [tough-preflight](https://github.com/aminamooie/tough-preflight)
+
+**Catch mistakes in a simulation’s input before they cost you a run.** Engineers use the TOUGH3 simulator to study geothermal energy and underground CO₂ storage. This Python tool checks the input file first, and it finds mistakes that look harmless, such as two starting temperatures in the wrong order.
 
 ## [Discepta](https://discepta.com/)
 
@@ -25,9 +46,6 @@ What happens when a clause on page 147 overrides a signed side letter? I’m bui
 [**Watch The Other Side (3:55)**](https://discepta.com/) · A fictional deal, from the first review to the signed record.
 
 <a href="https://discepta.com/"><img src="https://discepta.com/film/share.jpg" width="560" alt="Watch The Other Side. A pen underlines the word excluding in a contract."></a>
-
-- [**discepta-evals**](https://github.com/aminamooie/discepta-evals) follows the comparisons that changed the product. I tracked successful repairs and harmful edits separately, including cases where a plain chat did better.
-- [**discepta-verifier**](https://github.com/aminamooie/discepta-verifier) checks signed analysis certificates offline. [Ten examples](https://github.com/aminamooie/discepta-verifier#compare-ten-cases-offline) show why editing a finding breaks a signature while renaming a file can leave it valid.
 
 ## [Serendai](https://serendai.app/)
 
@@ -38,8 +56,6 @@ I’m building a personal AI to help people break out of familiar routines. You 
 <a href="https://serendai.app/film"><img src="https://serendai.app/preview/film.jpg" width="560" alt="Watch One Stop Early. A red train crosses a viaduct at sunset."></a>
 
 The prototype connects feedback from past outings to people and places. A planning agent looks up events, routes and weather. Code checks the timing, opening hours and budget. The [interactive example](https://serendai.app/#how-it-works) shows why one song works. The films are public and the app is in private testing.
-
-[**replaybench**](https://github.com/aminamooie/replaybench) grew out of Serendai’s agent tests. [Replay a recorded decision](https://github.com/aminamooie/replaybench#quick-start) in TypeScript without an API key. All twelve answers passed their automated checks. Two runs asked unnecessary questions, enough to block the change.
 
 ## [Wishpip](https://wishpip.com/)
 
