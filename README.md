@@ -29,11 +29,11 @@ In this example, the agent said that the pressure drop exceeds the limit. It was
 
 ### [discepta-evals](https://github.com/aminamooie/discepta-evals)
 
-**When is an AI product worth more than a plain chat with the same model?** I put that question to my own product, and the answers changed its design. The repository shares the data and the lessons. For example, a better review doesn’t always lead to a better document, and a safety check can block good repairs too.
+**When is an AI product worth more than a plain chat with the same model?** I put that question to my own product, and the answers changed its design. The repository shares the data and the lessons. For example, a better review doesn’t always lead to a better document, and a safety check can block good repairs too. It also has a small tool for running the same kind of blind test on your own product.
 
 ### [discepta-verifier](https://github.com/aminamooie/discepta-verifier)
 
-**Can you check an AI review without asking the company that made it?** Discepta signs a certificate for each analysis. This tool lets anyone confirm offline that the signed parts haven’t been altered, and it shows what the signature doesn’t cover.
+**Can you tell whether an AI review was changed, without asking the company that made it?** Discepta can sign a review of a text document. Given a trusted public key, this tool checks the signed fields offline and lists what the signature leaves out. The repository has a signed example to try, and a small starter that signs your own AI’s output in a format of its own.
 
 ### [tough-preflight](https://github.com/aminamooie/tough-preflight)
 
